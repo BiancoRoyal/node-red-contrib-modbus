@@ -2579,9 +2579,9 @@ browserslist@^4.24.0, browserslist@^4.29.3:
     update-browserslist-db "^1.3.4"
 
 bson@~7.3.3:
-  version "7.3.3"
-  resolved "https://registry.npmjs.org/bson/-/bson-7.3.3.tgz"
-  integrity sha512-oz3LwE3qGEhTCSyhzQRLY3Bj1NLOsjFMf6tcmY5J8M+3R7EVcmoBfSHWvjUK3yXCLDUsGpIuB3aQL4nDZ1EV/g==
+  version "7.3.4"
+  resolved "https://registry.yarnpkg.com/bson/-/bson-7.3.4.tgz#5ecd7387584e20324dd105e23eeb063fc0d95bb3"
+  integrity sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==
 
 buffer-from@^1.0.0:
   version "1.1.2"
