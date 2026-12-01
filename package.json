@@ -97,7 +97,7 @@
     "dev:link-local": "npm run build && npm link"
   },
   "devDependencies": {
-    "@babel/core": "~8.0.7",
+    "@babel/core": "~8.1.3",
     "@babel/preset-env": "~8.0.7",
     "@node-red/nodes": "~5.0.9",
     "address": "~2.0.3",
