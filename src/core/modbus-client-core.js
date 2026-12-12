@@ -13,6 +13,7 @@ const internalDebugFSM = require('debug')('contribModbus:core:client:fsm')
 const modbusSerialDebug = require('debug')('modbus-serial')
 const XStateFSM = require('@xstate/fsm')
 const { performance } = require('perf_hooks')
+const customFc = require('./modbus-custom-fc')
 
 const READ_FC_DISPATCH = {
   1: 'readModbusByFunctionCodeOne',
@@ -403,7 +404,7 @@ coreClient.readModbusByFunctionCodeFour = function (node, msg, cb, cberr) {
 
 coreClient.sendCustomFunctionCode = function (node, msg, cb, cberr) {
   const client = node.client
-  client.sendCustomFc(msg.payload.unitid, msg.payload.fc, msg.payload.requestCard, msg.payload.responseCard).then(function (resp) {
+  customFc.sendCustomFc(client, msg.payload.unitid, msg.payload.fc, msg.payload.requestCard, msg.payload.responseCard).then(function (resp) {
     coreClient.activateSendingOnSuccess(node, cb, cberr, resp, msg)
   }).catch(function (err) {
     coreClient.activateSendingOnFailure(node, cberr, new Error(err.message), msg)
