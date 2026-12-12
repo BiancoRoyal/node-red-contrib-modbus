@@ -105,6 +105,7 @@ function sendCustomFc (client, unitid, fc, requestCard, responseCard) {
     const port = client._port
     const transactionId = port ? port._transactionIdWrite : undefined
     let settled = false
+    let onFrame = null
 
     function finish (err, frame) {
       if (settled) return
@@ -117,7 +118,7 @@ function sendCustomFc (client, unitid, fc, requestCard, responseCard) {
       resolve({ data: decodeResponse(raw, responseCard), buffer: raw })
     }
 
-    function onFrame (frame) {
+    onFrame = function (frame) {
       if (!Buffer.isBuffer(frame) || frame.length < 4) return
       if (port._transactionIdRead !== transactionId) return
       if (frame.readUInt8(0) !== unit || frame.readUInt8(1) !== code) return
