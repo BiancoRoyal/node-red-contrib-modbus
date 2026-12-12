@@ -4,7 +4,7 @@
   "private": false,
   "description": "The all in one Modbus TCP, UDP and Serial contribution long term supported package for Node-RED.",
   "dependencies": {
-    "@openp4nr/modbus-serial": "https://dl.cloudsmith.io/public/iniationware-gmbh/plus4nodered/npm/openp4nr/modbus-serial/8.4.0/openp4nr-modbus-serial-8.4.0.tgz",
+    "modbus-serial": "^8.0.25",
     "@xstate/fsm": "~2.1.0",
     "bson": "~7.3.3",
     "debug": "~4.4.3",

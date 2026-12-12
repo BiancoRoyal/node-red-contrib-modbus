@@ -203,7 +203,7 @@ describe('modbus-client-core', function () {
 
   describe('real modbus-serial timeout (guards the error shape across library upgrades)', function () {
     const net = require('net')
-    const ModbusRTU = require('@openp4nr/modbus-serial')
+    const ModbusRTU = require('modbus-serial')
     let server
     let client
     const sockets = new Set()
