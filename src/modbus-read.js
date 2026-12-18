@@ -327,6 +327,7 @@ module.exports = function (RED) {
             shape: statusOptions.shape,
             text: newStatusText
           })
+          node.statusText = newStatusText
         }
       } else {
         const newStatusText = statusOptions.status
@@ -336,6 +337,7 @@ module.exports = function (RED) {
             shape: statusOptions.shape,
             text: newStatusText
           })
+          node.statusText = newStatusText
         }
       }
     }
