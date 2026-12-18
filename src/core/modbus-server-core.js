@@ -145,7 +145,8 @@ coreServer.writeToModbusBuffer = function (node, msg) {
 }
 
 coreServer.writeModbusServerMemory = function (node, msg) {
-  msg.bufferAddress = parseInt(msg.payload.address) * coreServer.bufferFactor
+  const addressFactor = ['holding', 'input'].includes(msg.payload.register) ? 2 : coreServer.bufferFactor
+  msg.bufferAddress = parseInt(msg.payload.address) * addressFactor
 
   if (coreServer.convertInputForBufferWrite(msg)) {
     return coreServer.copyToModbusBuffer(node, msg)
