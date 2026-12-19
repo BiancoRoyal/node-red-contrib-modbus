@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Unreleased
+
+### Bug Fixes
+
+* **io-config:** use Node.js built-in fs for file watching instead of an undeclared fs-extra dependency
+
 ## [5.62.1](https://github.com/BiancoRoyal/node-red-contrib-modbus/compare/v5.62.0...v5.62.1) (2026-10-25)
 
 ### Bug Fixes

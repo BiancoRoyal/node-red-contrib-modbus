@@ -19,7 +19,7 @@ module.exports = function (RED) {
   const coreIO = require('./core/modbus-io-core')
 
   function ModbusIOConfigNode (config) {
-    const fs = require('fs-extra')
+    const fs = require('fs')
     const path = require('path')
     const UNLIMITED_LISTENERS = 0
 
