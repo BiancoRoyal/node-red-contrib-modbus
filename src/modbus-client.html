@@ -251,10 +251,11 @@
                 </div>
                 <div class="form-row">
                     <label for="node-config-input-tcpType"><i class="icon-bookmark"></i> <span data-i18n="modbus-contrib.label.tcpType"></span></label>
-                    <select type="text" id="node-config-input-tcpType" style="width:140px;">
+                    <select type="text" id="node-config-input-tcpType" style="width:70%;">
                         <option value="DEFAULT" select>DEFAULT</option>
-                        <option value="TCP-RTU-BUFFERED">RTU-BUFFERED</option>
-                        <option value="TELNET">TELNET</option>
+                        <option value="TCP-RTU-BUFFERED">TCP (buffered, MBAP framing)</option>
+                        <option value="TELNET">RTU over TCP (raw RTU frames, for serial gateways)</option>
+                        <option value="RTU-OVER-TCP">RTU-OVER-TCP (same as RTU over TCP)</option>
                         <option value="C701">C701</option>
                         <option value="UDP">UDP</option>
                     </select>
@@ -455,6 +456,22 @@
         <ul>
             <li>Host - IP address</li>
             <li>Port (default 502)</li>
+            <li>TCP Type:
+                <ul>
+                    <li>DEFAULT - Modbus TCP (MBAP header, no CRC). Use this for devices that speak Modbus TCP
+                    natively and for Modbus TCP gateways, which convert Modbus TCP to Modbus RTU on the serial side.</li>
+                    <li>TCP (buffered, MBAP framing) - Modbus TCP framing with buffered response handling
+                    (stored value <code>TCP-RTU-BUFFERED</code>).</li>
+                    <li>RTU over TCP (raw RTU frames, for serial gateways) - sends plain Modbus RTU frames
+                    (with CRC, no MBAP header) over the TCP socket (stored value <code>TELNET</code>).
+                    Use this for transparent RS485&harr;TCP gateways / serial device servers that pass bytes
+                    through unchanged. <code>RTU-OVER-TCP</code> is an alias that behaves the same.</li>
+                    <li>C701 - C701 UDP bridge</li>
+                    <li>UDP - Modbus over UDP</li>
+                </ul>
+                If a gateway does not answer, check its mode: a transparent gateway needs RTU over TCP,
+                a Modbus TCP gateway needs DEFAULT.
+            </li>
         </ul>
 
         <h3>Serial</h3>

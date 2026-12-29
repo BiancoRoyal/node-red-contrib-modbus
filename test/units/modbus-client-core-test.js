@@ -32,7 +32,7 @@ describe('modbus-client-core', function () {
     })
 
     it('should return true for the modbus-serial TransactionTimedOutError shape (errno ETIMEDOUT, no code)', function () {
-      // Exactly what @openp4nr/modbus-serial builds in _startTimeout (#586)
+      // Exactly what modbus-serial builds in _startTimeout (#586)
       const err = { name: 'TransactionTimedOutError', message: 'Timed out', errno: 'ETIMEDOUT' }
       assert.strictEqual(coreClient.isApplicationTimeoutError(err), true)
     })
@@ -203,7 +203,7 @@ describe('modbus-client-core', function () {
 
   describe('real modbus-serial timeout (guards the error shape across library upgrades)', function () {
     const net = require('net')
-    const ModbusRTU = require('@openp4nr/modbus-serial')
+    const ModbusRTU = require('modbus-serial')
     let server
     let client
     const sockets = new Set()

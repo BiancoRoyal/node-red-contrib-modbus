@@ -308,21 +308,21 @@ describe('Core Client Actions Testing', function () {
       sinon.assert.calledWith(node.client.readDiscreteInputs, 255, 2)
     })
 
-    it('should call activateSendingOnSuccess when sendCustomFc resolves', async () => {
-      const node = { client: { sendCustomFc: sinon.stub().resolves('response') } }
+    it('should call activateSendingOnSuccess when writeCustomFC succeeds', async () => {
+      const node = { client: { writeCustomFC: sinon.stub().yields(null, { data: [] }) } }
       const msg = { payload: { unitid: 1, fc: 2, requestCard: {}, responseCard: {} } }
       const cb = sinon.spy()
       const cberr = sinon.spy()
       coreClientUnderTest.sendCustomFunctionCode(node, msg, cb, cberr)
 
-      sinon.assert.calledWith(node.client.sendCustomFc, 1, 2, {}, {})
+      sinon.assert.calledWith(node.client.writeCustomFC, 1, 2, [])
     })
 
-    it('should call activateSendingOnFailure when sendCustomFc rejects', async () => {
+    it('should call activateSendingOnFailure when writeCustomFC fails', async () => {
       const errorMessage = 'Failed to send custom function code'
       const node = {
         client: {
-          sendCustomFc: sinon.stub().rejects(new Error(errorMessage))
+          writeCustomFC: sinon.stub().yields(new Error(errorMessage))
         },
         modbusErrorHandling: sinon.spy()
       }
@@ -332,7 +332,7 @@ describe('Core Client Actions Testing', function () {
 
       coreClientUnderTest.sendCustomFunctionCode(node, msg, cb, cberr)
 
-      sinon.assert.calledWith(node.client.sendCustomFc, 2, 4, {}, {})
+      sinon.assert.calledWith(node.client.writeCustomFC, 2, 4, [])
     })
     it('should handle client ID zero by constructing a response and calling activateSendingOnSuccess', async function () {
       const sandbox = getSandbox()

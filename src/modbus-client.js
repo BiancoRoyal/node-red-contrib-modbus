@@ -27,7 +27,7 @@ module.exports = function (RED) {
     RED.nodes.createNode(this, config)
 
     // create an empty modbus client
-    const ModbusRTU = require('@openp4nr/modbus-serial')
+    const ModbusRTU = require('modbus-serial')
 
     const unlimitedListeners = 0
     const minCommandDelayMilliseconds = 1
@@ -452,7 +452,8 @@ module.exports = function (RED) {
                   }))
                 break
               case 'TELNET':
-                verboseLog('Telnet port')
+              case 'RTU-OVER-TCP':
+                verboseLog('Telnet port (RTU over TCP)')
                 node.client.connectTelnet(node.tcpHost, {
                   port: node.tcpPort,
                   autoOpen: true

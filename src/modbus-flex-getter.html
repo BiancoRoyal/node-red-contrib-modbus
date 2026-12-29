@@ -213,6 +213,7 @@
 
     <p>If the device you are communicating with sends data that is longer than expected for one of the following Functioncodes 1,2,3 or 4, you can enable allow oversized
      messages in the options. <strong>NOTE: This is a last resort option and could deliver potential faulty data please use this option with care</strong>
+     The option has no effect with the TCP Type "RTU over TCP": longer replies still fail there with a CRC error.
 
     <p>
         To use the Flex-Getter-Node with "split"- and "join"-nodes, please make sure to enable "Keep Msg Properties" in the nodes' "Optionals" properties.

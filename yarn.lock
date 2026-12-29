@@ -1520,14 +1520,6 @@
     node-gyp "^12.1.0"
     proc-log "^6.0.0"
 
-"@openp4nr/modbus-serial@https://dl.cloudsmith.io/public/iniationware-gmbh/plus4nodered/npm/openp4nr/modbus-serial/8.4.0/openp4nr-modbus-serial-8.4.0.tgz":
-  version "8.4.0"
-  resolved "https://dl.cloudsmith.io/public/iniationware-gmbh/plus4nodered/npm/openp4nr/modbus-serial/8.4.0/openp4nr-modbus-serial-8.4.0.tgz"
-  integrity sha512-mhbwagv/cbma/aBaeO6PkRiiakojdhGq5oS8+S/zLk1TBlL9iP8HuF1yYyhLIWYK4KcZl8Ym+HvuI03Zmsrm8Q==
-  dependencies:
-    debug "^4.1.1"
-    serialport "^10.4.0"
-
 "@paralleldrive/cuid2@^2.2.2":
   version "2.3.1"
   resolved "https://registry.npmjs.org/@paralleldrive/cuid2/-/cuid2-2.3.1.tgz"
@@ -6665,6 +6657,15 @@ mocha@~12.0.3:
     supports-color "^8.1.1"
     workerpool "^10.0.0"
 
+modbus-serial@^8.0.25:
+  version "8.0.25"
+  resolved "https://registry.npmjs.org/modbus-serial/-/modbus-serial-8.0.25.tgz"
+  integrity sha512-T6OHW80k7DtYZF96onavw84IXNu44EW+fybgVftWAGOraL8vTmMZod8w6thOrWj2I2qHC9Gsn2nitVTUDih+6A==
+  dependencies:
+    debug "^4.4.3"
+  optionalDependencies:
+    serialport "^13.0.0"
+
 modify-values@^1.0.0:
   version "1.0.1"
   resolved "https://registry.npmjs.org/modify-values/-/modify-values-1.0.1.tgz"
@@ -8327,7 +8328,7 @@ serialport@^10.4.0:
     "@serialport/stream" "10.5.0"
     debug "^4.3.3"
 
-serialport@~13.0.0:
+serialport@^13.0.0, serialport@~13.0.0:
   version "13.0.0"
   resolved "https://registry.npmjs.org/serialport/-/serialport-13.0.0.tgz"
   integrity sha512-PHpnTd8isMGPfFTZNCzOZp9m4mAJSNWle9Jxu6BPTcWq7YXl5qN7tp8Sgn0h+WIGcD6JFz5QDgixC2s4VW7vzg==

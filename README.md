@@ -141,7 +141,7 @@ npm install node-red-contrib-modbus@5.45.2
 
 | Package | Role in this contrib |
 |---------|----------------------|
-| [`@openp4nr/modbus-serial`][18] | Modbus client I/O (TCP / serial / ASCII, etc.) |
+| [`modbus-serial`][18] | Modbus client I/O (TCP / serial / ASCII, etc.) |
 | [`jsmodbus`][13] | In-package **Modbus-Server** (buffer slave) |
 | [`@xstate/fsm`][19] | Client connection state machine |
 | [`serialport`][14] / `@serialport/list` | **Optional** — list serial ports in the UI (not the runtime Modbus stack) |
@@ -256,6 +256,6 @@ Support this project with your organization. Your logo will show up here with a 
 [15]:https://iniationware.com/
 [16]:https://plus4nodered.com/
 [17]:https://plus4nodered.com/de/
-[18]:https://github.com/openp4nr/modbus-serial
+[18]:https://github.com/yaacov/node-modbus-serial
 [19]:https://www.npmjs.com/package/@xstate/fsm
 [20]:https://www.npmjs.com/package/debug

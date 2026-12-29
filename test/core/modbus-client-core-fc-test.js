@@ -28,12 +28,12 @@ describe('Core Client FC Testing', function () {
       sinon.assert.calledWith(coreClientUnderTest.readModbusByFunctionCodeOne, node, msg, cb, cberr)
     })
 
-    it('should call readCoils_deformedReadEnabled and use the deformed path if the option is enabled', async () => {
+    it('should call readCoils through the oversized read path if the option is enabled', async () => {
       let isSuccess = false
       const node = {
         warn () {},
         client: {
-          async readCoils_deformedReadEnabled () {
+          async readCoils () {
             isSuccess = true
             return 'success'
           }
@@ -51,12 +51,12 @@ describe('Core Client FC Testing', function () {
       assert.equal(isSuccess, true)
     })
 
-    it('should call read readDiscreteInputs_deformedReadEnabled and use the deformed path if the option is enabled', async () => {
+    it('should call readDiscreteInputs through the oversized read path if the option is enabled', async () => {
       let isSuccess = false
       const node = {
         warn () {},
         client: {
-          async readDiscreteInputs_deformedReadEnabled () {
+          async readDiscreteInputs () {
             isSuccess = true
             return 'success'
           }
@@ -74,12 +74,12 @@ describe('Core Client FC Testing', function () {
       assert.equal(isSuccess, true)
     })
 
-    it('should call read readHoldingRegisters_deformedReadEnabled and use the deformed path if the option is enabled', async () => {
+    it('should call readHoldingRegisters through the oversized read path if the option is enabled', async () => {
       let isSuccess = false
       const node = {
         warn () {},
         client: {
-          async readHoldingRegisters_deformedReadEnabled () {
+          async readHoldingRegisters () {
             isSuccess = true
             return 'success'
           }
@@ -97,12 +97,12 @@ describe('Core Client FC Testing', function () {
       assert.equal(isSuccess, true)
     })
 
-    it('should call read readInputRegisters_deformedReadEnabled and use the deformed path if the option is enabled', async () => {
+    it('should call readInputRegisters through the oversized read path if the option is enabled', async () => {
       let isSuccess = false
       const node = {
         warn () {},
         client: {
-          async readInputRegisters_deformedReadEnabled () {
+          async readInputRegisters () {
             isSuccess = true
             return 'success'
           }

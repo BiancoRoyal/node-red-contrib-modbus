@@ -13,6 +13,8 @@ const internalDebugFSM = require('debug')('contribModbus:core:client:fsm')
 const modbusSerialDebug = require('debug')('modbus-serial')
 const XStateFSM = require('@xstate/fsm')
 const { performance } = require('perf_hooks')
+const customFc = require('./modbus-custom-fc')
+const { readOversized } = require('./modbus-oversized-read')
 
 const READ_FC_DISPATCH = {
   1: 'readModbusByFunctionCodeOne',
@@ -328,7 +330,7 @@ coreClient.activateSendingOnFailure = function (node, cberr, err, msg) {
 coreClient.readModbusByFunctionCodeOne = function (node, msg, cb, cberr) {
   const client = node.client
   if (msg.payload.enableDeformedMessages) {
-    client.readCoils_deformedReadEnabled(parseInt(msg.payload.address), parseInt(msg.payload.quantity)).then(function (resp) {
+    readOversized(client, () => client.readCoils(parseInt(msg.payload.address), parseInt(msg.payload.quantity))).then(function (resp) {
       coreClient.activateSendingOnSuccess(node, cb, cberr, resp, msg)
     }).catch(function (err) {
       coreClient.activateSendingOnFailure(node, cberr, new Error(err.message), msg)
@@ -347,7 +349,7 @@ coreClient.readModbusByFunctionCodeOne = function (node, msg, cb, cberr) {
 coreClient.readModbusByFunctionCodeTwo = function (node, msg, cb, cberr) {
   const client = node.client
   if (msg.payload.enableDeformedMessages) {
-    client.readDiscreteInputs_deformedReadEnabled(parseInt(msg.payload.address), parseInt(msg.payload.quantity)).then(function (resp) {
+    readOversized(client, () => client.readDiscreteInputs(parseInt(msg.payload.address), parseInt(msg.payload.quantity))).then(function (resp) {
       coreClient.activateSendingOnSuccess(node, cb, cberr, resp, msg)
     }).catch(function (err) {
       coreClient.activateSendingOnFailure(node, cberr, new Error(err.message), msg)
@@ -366,7 +368,7 @@ coreClient.readModbusByFunctionCodeTwo = function (node, msg, cb, cberr) {
 coreClient.readModbusByFunctionCodeThree = function (node, msg, cb, cberr) {
   const client = node.client
   if (msg.payload.enableDeformedMessages) {
-    client.readHoldingRegisters_deformedReadEnabled(parseInt(msg.payload.address), parseInt(msg.payload.quantity)).then(function (resp) {
+    readOversized(client, () => client.readHoldingRegisters(parseInt(msg.payload.address), parseInt(msg.payload.quantity))).then(function (resp) {
       coreClient.activateSendingOnSuccess(node, cb, cberr, resp, msg)
     }).catch(function (err) {
       coreClient.activateSendingOnFailure(node, cberr, new Error(err.message), msg)
@@ -385,7 +387,7 @@ coreClient.readModbusByFunctionCodeThree = function (node, msg, cb, cberr) {
 coreClient.readModbusByFunctionCodeFour = function (node, msg, cb, cberr) {
   const client = node.client
   if (msg.payload.enableDeformedMessages) {
-    client.readInputRegisters_deformedReadEnabled(parseInt(msg.payload.address), parseInt(msg.payload.quantity)).then(function (resp) {
+    readOversized(client, () => client.readInputRegisters(parseInt(msg.payload.address), parseInt(msg.payload.quantity))).then(function (resp) {
       coreClient.activateSendingOnSuccess(node, cb, cberr, resp, msg)
     }).catch(function (err) {
       coreClient.activateSendingOnFailure(node, cberr, new Error(err.message), msg)
@@ -403,7 +405,7 @@ coreClient.readModbusByFunctionCodeFour = function (node, msg, cb, cberr) {
 
 coreClient.sendCustomFunctionCode = function (node, msg, cb, cberr) {
   const client = node.client
-  client.sendCustomFc(msg.payload.unitid, msg.payload.fc, msg.payload.requestCard, msg.payload.responseCard).then(function (resp) {
+  customFc.sendCustomFc(client, msg.payload.unitid, msg.payload.fc, msg.payload.requestCard, msg.payload.responseCard).then(function (resp) {
     coreClient.activateSendingOnSuccess(node, cb, cberr, resp, msg)
   }).catch(function (err) {
     coreClient.activateSendingOnFailure(node, cberr, new Error(err.message), msg)

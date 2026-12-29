@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Unreleased
+
+### Features
+
+* **client:** clearer TCP Type labels: `TCP-RTU-BUFFERED` is shown as "TCP (buffered, MBAP framing)" and `TELNET` as "RTU over TCP (raw RTU frames, for serial gateways)"; stored values are unchanged, so existing flows keep working
+* **client:** new optional TCP Type value `RTU-OVER-TCP`, an alias of `TELNET` (raw RTU frames over TCP)
+* **client:** help text explains that transparent RS485↔TCP gateways need RTU over TCP and Modbus TCP gateways need DEFAULT
+
+### Maintenance
+
+* **deps:** `modbus-serial` ^8.0.25 from the npm registry replaces the `@openp4nr/modbus-serial` tarball. **Allow oversized messages** and the Modbus-Flex-FC argument maps, which only the fork supported, are now implemented in this package
+
 ## [5.62.1](https://github.com/BiancoRoyal/node-red-contrib-modbus/compare/v5.62.0...v5.62.1) (2026-10-25)
 
 ### Bug Fixes

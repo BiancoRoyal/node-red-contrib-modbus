@@ -463,6 +463,29 @@ describe('Client node Unit Testing', function () {
       })
     })
 
+    it('should connect with connectTelnet for the RTU-OVER-TCP alias', function (done) {
+      const ModbusRTU = require('modbus-serial')
+      const connectTelnet = sinon.stub(ModbusRTU.prototype, 'connectTelnet').returns(new Promise(() => {}))
+      const flow = JSON.parse(JSON.stringify(testFlows.testShouldBeTcpTelnetFlow))
+      flow.find((n) => n.type === 'modbus-client').tcpType = 'RTU-OVER-TCP'
+      helper.load(testModbusClientNodes, flow, function () {
+        const modbusClientNode = helper.getNode('466860d5.3f6359')
+        modbusClientNode.should.have.property('tcpType', 'RTU-OVER-TCP')
+        const started = Date.now()
+        const check = () => {
+          if (connectTelnet.called) {
+            sinon.assert.calledWith(connectTelnet, '127.0.0.1', sinon.match.has('port'))
+            done()
+          } else if (Date.now() - started > 3000) {
+            done(new Error('connectTelnet was not called'))
+          } else {
+            setTimeout(check, 20)
+          }
+        }
+        check()
+      })
+    })
+
     it('should be loaded with TCP RTU-BUFFERED', function (done) {
       helper.load(testModbusClientNodes, testFlows.testShouldBeTcpRtuBufferedFlow, function () {
         const modbusReadNode = helper.getNode('466860d5.3f6360')
@@ -1212,7 +1235,7 @@ describe('Client node Unit Testing', function () {
         const node = helper.getNode('3')
         const sendSpy = sinon.spy(node.stateService, 'send')
         node.reconnectOnTimeout = false
-        // exact shape of @openp4nr/modbus-serial: name + errno ETIMEDOUT, no code/syscall
+        // exact shape of modbus-serial: name + errno ETIMEDOUT, no code/syscall
         const realTimeout = new Error('Timed out')
         realTimeout.name = 'TransactionTimedOutError'
         realTimeout.errno = 'ETIMEDOUT'
