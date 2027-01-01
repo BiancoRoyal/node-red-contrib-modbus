@@ -2578,10 +2578,10 @@ browserslist@^4.24.0, browserslist@^4.29.3:
     node-releases "^2.0.59"
     update-browserslist-db "^1.3.4"
 
-bson@~7.3.3:
-  version "7.3.3"
-  resolved "https://registry.npmjs.org/bson/-/bson-7.3.3.tgz"
-  integrity sha512-oz3LwE3qGEhTCSyhzQRLY3Bj1NLOsjFMf6tcmY5J8M+3R7EVcmoBfSHWvjUK3yXCLDUsGpIuB3aQL4nDZ1EV/g==
+bson@~7.4.0:
+  version "7.4.0"
+  resolved "https://registry.yarnpkg.com/bson/-/bson-7.4.0.tgz#213007d4beb2d91dbf6961c8de1b95d211bff2d3"
+  integrity sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==
 
 buffer-from@^1.0.0:
   version "1.1.2"
@@ -9320,9 +9320,9 @@ unc-path-regex@^0.1.2:
   integrity sha512-eXL4nmJT7oCpkZsHZUOJo8hcX3GbsiDOa0Qu9F646fi8dT3XuSVopVqAcEiVzSKKH7UoDti23wNX3qGFxcW5Qg==
 
 underscore@~1.13.2, underscore@~1.13.8:
-  version "1.13.8"
-  resolved "https://registry.npmjs.org/underscore/-/underscore-1.13.8.tgz"
-  integrity sha512-DXtD3ZtEQzc7M8m4cXotyHR+FAS18C64asBYY5vqZexfYryNNnDc02W4hKg3rdQuqOYas1jkseX0+nZXjTXnvQ==
+  version "1.13.9"
+  resolved "https://registry.yarnpkg.com/underscore/-/underscore-1.13.9.tgz#e1cf5fdb9079e9ec70776b0fcc24f5ff18ae39e4"
+  integrity sha512-y2RkMDBH2wfhXRMqposfjiR3ne+4MgNPEjyDYMjIdKwUv3WAjC9GrX+XMcKdZyI/GIGeXxHs530FHjERpQfuRA==
 
 undertaker-registry@^2.0.0:
   version "2.0.0"
